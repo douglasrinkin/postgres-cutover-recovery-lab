@@ -18,8 +18,8 @@ def hours_to_clear(backlog_gib, replay_gib_per_hour, generated_gib_per_hour):
     return backlog_gib / net_replay
 
 
-def run_rollback_drill():
-    exercise = Path(__file__).with_name("rollback_reconciliation.sql")
+def run_sql_drill(filename):
+    exercise = Path(__file__).with_name(filename)
     with closing(sqlite3.connect(":memory:", isolation_level=None)) as database:
         statement = ""
         for line in exercise.read_text(encoding="utf-8").splitlines(keepends=True):
@@ -34,7 +34,7 @@ def run_rollback_drill():
                 for row in result:
                     print(" | ".join(str(value) for value in row))
         if statement.strip():
-            raise ValueError("Incomplete statement in rollback_reconciliation.sql")
+            raise ValueError(f"Incomplete statement in {exercise.name}")
 
 
 def main():
@@ -51,7 +51,10 @@ def main():
         print(f"{label}: {estimate}")
 
     print("\nRollback reconciliation")
-    run_rollback_drill()
+    run_sql_drill("rollback_reconciliation.sql")
+
+    print("\nRestored order amounts")
+    run_sql_drill("rollback_amounts.sql")
 
 
 if __name__ == "__main__":
