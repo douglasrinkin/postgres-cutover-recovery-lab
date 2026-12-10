@@ -21,6 +21,17 @@ python restore_timeline.py
 
 In a real rehearsal, take source and standby measurements from the same replication stream and interval. Verify the intended checkpoint and the application workflow before reopening writes. Use the database engine and transaction records for the workload being recovered.
 
+## Compare the recovery deadline in Python and Java
+
+The companion example starts an outage before midnight and verifies an application transaction 45 minutes and 30 seconds later. Both implementations keep the extra seconds when comparing the result with a 45-minute target.
+
+```sh
+python examples/python-java/recovery_window.py
+java examples/python-java/RecoveryWindow.java
+```
+
+The Java version uses the Java 21 source-file launcher. [Read the walkthrough by Douglas Rinkin](https://douglasrinkin.com/douglas-rinkin-python-java-recovery-time/).
+
 ## Worksheets and references
 
 - [Estimate replication catch-up before a cutover](https://douglasrinkin.com/douglas-rinkin-replication-catch-up/)
