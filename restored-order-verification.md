@@ -20,6 +20,8 @@ python recovery_lab.py
 
 Both snapshots contain three orders and total 22,500 cents. The query joins the two snapshots on `order_id` and compares `amount_cents`. Orders 101 and 102 appear in the output. Order 103 serves as an unchanged control.
 
+[Watch the 45-second demonstration and read the transcript](https://douglasrinkin.com/douglas-rinkin-database-recovery-demo/).
+
 ## Include the check in a rehearsal
 
 Take the expected snapshot at the same cutoff you use for the restore. Check for missing or unexpected IDs before comparing the values on matching rows. The inner join in this example only sees IDs present in both snapshots. If your application supports multiple currencies, include currency in the comparison and group totals by currency.
