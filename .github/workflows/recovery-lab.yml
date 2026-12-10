@@ -33,3 +33,10 @@ jobs:
           java examples/python-java/RecoveryWindow.java > "$RUNNER_TEMP/java.txt"
           diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/python.txt"
           diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/java.txt"
+      - name: Verify that the repeated local hour meets the exact deadline
+        run: |
+          printf '%s\n' 'Elapsed seconds: 2700' 'Target seconds: 2700' 'Meets target: yes' > "$RUNNER_TEMP/expected.txt"
+          python examples/python-java/recovery_window.py --clock-rollback > "$RUNNER_TEMP/python.txt"
+          java examples/python-java/RecoveryWindow.java --clock-rollback > "$RUNNER_TEMP/java.txt"
+          diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/python.txt"
+          diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/java.txt"

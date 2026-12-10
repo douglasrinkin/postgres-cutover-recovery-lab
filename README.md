@@ -32,6 +32,15 @@ java examples/python-java/RecoveryWindow.java
 
 The Java version uses the Java 21 source-file launcher. [Read the walkthrough by Douglas Rinkin](https://douglasrinkin.com/douglas-rinkin-python-java-recovery-time/).
 
+Use the repeated-hour fixture to see how the UTC offsets affect the measured duration.
+
+```sh
+python examples/python-java/recovery_window.py --clock-rollback
+java examples/python-java/RecoveryWindow.java --clock-rollback
+```
+
+Both versions report 2,700 seconds and meet the 45-minute target exactly. [Watch the repeated-hour example](https://douglasrinkin.com/douglas-rinkin-recovery-clock-rollback-demo/).
+
 ## Worksheets and references
 
 - [Estimate replication catch-up before a cutover](https://douglasrinkin.com/douglas-rinkin-replication-catch-up/)
