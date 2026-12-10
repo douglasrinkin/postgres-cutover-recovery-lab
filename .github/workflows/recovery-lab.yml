@@ -26,6 +26,15 @@ jobs:
         run: |
           python recovery_lab.py
           python restore_timeline.py
+      - name: Verify the recovery schedule and duplicate replay
+        run: |
+          python examples/recovery_schedule.py > "$RUNNER_TEMP/schedule.txt"
+          grep -Fx 'Total if all tasks run sequentially: 58 minutes' "$RUNNER_TEMP/schedule.txt"
+          grep -Fx 'Elapsed to verified order with independent restores: 40 minutes' "$RUNNER_TEMP/schedule.txt"
+          printf '%s\n' 'First delivery: applied. Order 101 total: 10500 cents.' \
+            'Retry: already applied. Order 101 total: 10500 cents.' > "$RUNNER_TEMP/expected-replay.txt"
+          python examples/replay_adjustment.py > "$RUNNER_TEMP/replay.txt"
+          diff -u "$RUNNER_TEMP/expected-replay.txt" "$RUNNER_TEMP/replay.txt"
       - name: Verify both programs catch the missed deadline
         run: |
           printf '%s\n' 'Elapsed seconds: 2730' 'Target seconds: 2700' 'Meets target: no' > "$RUNNER_TEMP/expected.txt"

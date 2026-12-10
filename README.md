@@ -1,6 +1,6 @@
 # PostgreSQL Cutover and Recovery Lab
 
-Four short exercises by Douglas Rinkin for teams rehearsing a database cutover. Estimate when a standby can finish replay, reconcile the restored record set and amounts, and time verified application recovery. The exercises use hypothetical inputs and synthetic data.
+Worked exercises by Douglas Rinkin for teams rehearsing a database cutover. Estimate standby catch-up, reconcile restored records, time verified application recovery, and test what happens when recovery retries an event. The exercises use hypothetical inputs and synthetic data.
 
 ## Run the lab
 
@@ -40,6 +40,18 @@ java examples/python-java/RecoveryWindow.java --clock-rollback
 ```
 
 Both versions report 2,700 seconds and meet the 45-minute target exactly. [Watch the repeated-hour example](https://douglasrinkin.com/douglas-rinkin-recovery-clock-rollback-demo/).
+
+## Compare recovery schedules and retry an event
+
+```sh
+python examples/recovery_schedule.py
+python examples/replay_adjustment.py
+```
+
+- **Schedule.** Independent database and identity restores finish in parallel. The verified order finishes at minute 40, compared with minute 58 if the same tasks run sequentially. [Watch the scheduling walkthrough](https://douglasrinkin.com/douglas-rinkin-recovery-critical-path-demo/).
+- **Retry.** Both attempts use the same event ID. The first adds 500 cents to order 101. The second leaves the restored total at 10,500 cents. [Watch the replay walkthrough](https://douglasrinkin.com/douglas-rinkin-recovery-replay-demo/).
+
+The retry fixture uses the default Python SQLite transaction handling. If you adapt the code to run in SQLite autocommit mode, put both writes inside one explicit transaction. [Python SQLite transaction control](https://docs.python.org/3/library/sqlite3.html#transaction-control)
 
 ## Worksheets and references
 
